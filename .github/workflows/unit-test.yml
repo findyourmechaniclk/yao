@@ -233,6 +233,12 @@ jobs:
         with:
           go-version: ${{ matrix.go }}
 
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
+
       - name: Prepare v8go native libs
         run: go run ./scripts/v8godeps
 
@@ -359,6 +365,12 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.go }}
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
 
       - name: Prepare v8go native libs
         run: go run ./scripts/v8godeps
@@ -519,6 +531,12 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.go }}
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
 
       - name: Prepare v8go native libs
         run: go run ./scripts/v8godeps
